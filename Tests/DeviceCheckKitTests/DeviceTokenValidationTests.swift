@@ -8,8 +8,12 @@ import Testing
       let token = [UInt8](repeating: 0xFB, count: count)
       let request = try #require(
         DeviceTokenValidation(
-          environment: .production, deviceToken: token,
-          transactionID: "5b737ca6-a4c7-488e-b928-8452960c4be9", timestamp: 1_487_716_472_000))
+          environment: .production,
+          deviceToken: token,
+          transactionID: "5b737ca6-a4c7-488e-b928-8452960c4be9",
+          timestamp: 1_487_716_472_000
+        )
+      )
       let json = try #require(
         JSONSerialization.jsonObject(with: Data(request.body)) as? [String: Any])
       #expect(json["device_token"] as? String == Data(token).base64EncodedString())
@@ -28,7 +32,11 @@ import Testing
   ])
   func eachEnvironmentHasItsHost(environment: Environment, url: String) {
     let request = DeviceTokenValidation(
-      environment: environment, deviceToken: [1], transactionID: "a", timestamp: 0)
+      environment: environment,
+      deviceToken: [1],
+      transactionID: "a",
+      timestamp: 0
+    )
     #expect(request?.url == url)
   }
 
@@ -36,7 +44,12 @@ import Testing
   func textThatNeedsEscapesIsRefused(text: String) {
     #expect(
       DeviceTokenValidation(
-        environment: .production, deviceToken: [1], transactionID: text, timestamp: 0) == nil)
+        environment: .production,
+        deviceToken: [1],
+        transactionID: text,
+        timestamp: 0
+      ) == nil
+    )
     #expect(ProviderToken(teamID: text, keyID: "KEY", issuedAt: 0) == nil)
     #expect(ProviderToken(teamID: "TEAM", keyID: text, issuedAt: 0) == nil)
   }

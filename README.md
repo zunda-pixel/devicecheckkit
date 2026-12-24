@@ -27,14 +27,22 @@ func registDeviceToken(deviceToken: Data) {
 Without the default trait `Client`, the package has no dependencies and builds in Embedded Swift. It then only makes the request, and you sign and send it.
 
 ```swift
-.package(url: "https://github.com/zunda-pixel/devicecheckkit", revision: "...", traits: [])
+.package(url: "https://github.com/zunda-pixel/devicecheckkit", from: "...", traits: [])
 ```
 
 ```swift
-let provider = ProviderToken(teamID: "PSDFSDIZ2", keyID: "C6KIJDSFU3U", issuedAt: seconds)!
+let provider = ProviderToken(
+  teamID: "PSDFSDIZ2",
+  keyID: "C6KIJDSFU3U",
+  issuedAt: seconds
+)!
 let authorization = provider.authorization(signature: try await sign(provider.signingInput))
 let validation = DeviceTokenValidation(
-  environment: .production, deviceToken: token, transactionID: id, timestamp: milliseconds)!
+  environment: .production,
+  deviceToken: token,
+  transactionID: id,
+  timestamp: milliseconds
+)!
 // POST validation.body to validation.url with the Authorization header.
 let result = DeviceTokenValidation.Result(status: status)
 ```

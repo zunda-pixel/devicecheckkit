@@ -4,7 +4,11 @@ public struct ProviderToken: Sendable {
   public let signingInput: [UInt8]
 
   /// Nil unless both IDs consist of ASCII letters and digits.
-  public init?(teamID: String, keyID: String, issuedAt seconds: Int64) {
+  public init?(
+    teamID: String,
+    keyID: String,
+    issuedAt seconds: Int64
+  ) {
     guard teamID.isIdentifier(), keyID.isIdentifier() else { return nil }
     let header = #"{"alg":"ES256","kid":"\#(keyID)"}"#
     let claims = #"{"iss":"\#(teamID)","iat":\#(seconds)}"#
